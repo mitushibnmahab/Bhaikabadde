@@ -770,7 +770,8 @@
       const val = (input ? input.value : '').trim();
       if (val === SECRET_CODE) {
         if (err) err.textContent = '';
-        if (box) box.classList.add('hidden');
+        if (box) box.style.display = 'none';
+    
         if (bgPhotos) bgPhotos.classList.add('visible');
         if (stage) stage.classList.add('active');
         dropBurst(['🎀', '🐱', '🩷', '✨'], 16);
