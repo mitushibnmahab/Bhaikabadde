@@ -9,17 +9,16 @@
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-pink: #ffeaf3;
-      --bg-cream: #fff7fb;
+      --bg-pink: #ffeaf4;
       --card-white: #ffffff;
       --hk-pink: #ff69b4;
-      --hk-soft-pink: #ffb3d9;
+      --hk-soft: #ffb3d9;
       --hk-red: #ff2e55;
       --hk-yellow: #ffd644;
       --text-main: #4a1e34;
-      --text-soft: #8f4e6d;
+      --text-soft: #8c4a69;
       --border-pink: #ffc2de;
-      --shadow-pink: rgba(255, 105, 180, 0.22);
+      --shadow-pink: rgba(255, 105, 180, 0.24);
     }
 
     * {
@@ -32,8 +31,8 @@
       font-family: 'Quicksand', sans-serif;
       background-color: var(--bg-pink);
       background-image:
-        radial-gradient(#ffc7e2 2px, transparent 2px),
-        radial-gradient(#ffd9ec 2px, var(--bg-pink) 2px);
+        radial-gradient(#ffc9e4 2px, transparent 2px),
+        radial-gradient(#ffdbee 2px, var(--bg-pink) 2px);
       background-size: 36px 36px;
       background-position: 0 0, 18px 18px;
       color: var(--text-main);
@@ -42,363 +41,474 @@
       position: relative;
     }
 
-    /* Floating Hello Kitty / Pookie background elements */
-    .floating-bg {
+    /* Background Floating Photos (9 photos behind letter after unlock) */
+    .bg-floating-photos {
       position: fixed;
       inset: 0;
+      z-index: 1;
       pointer-events: none;
-      z-index: 0;
       overflow: hidden;
+      opacity: 0;
+      transition: opacity 0.7s ease;
     }
 
-    .float-item {
+    .bg-floating-photos.visible {
+      opacity: 1;
+    }
+
+    .bg-pic-card {
       position: absolute;
-      font-size: 1.5rem;
-      opacity: 0.45;
-      animation: floatSlow 12s infinite ease-in-out;
-    }
-
-    @keyframes floatSlow {
-      0%, 100% { transform: translateY(0px) rotate(-6deg); }
-      50% { transform: translateY(-18px) rotate(8deg); }
-    }
-
-    /* Top Instruction Pill */
-    .top-bar {
-      position: sticky;
-      top: 12px;
-      z-index: 40;
-      display: flex;
-      justify-content: center;
-      padding: 0 16px;
-      margin-top: 12px;
-    }
-
-    .control-pill {
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(10px);
-      border: 2.5px solid var(--border-pink);
-      border-radius: 999px;
-      padding: 8px 18px;
-      display: flex;
-      align-items: center;
-      box-shadow: 0 8px 24px var(--shadow-pink);
-    }
-
-    .hint-text {
-      font-size: 0.88rem;
-      font-weight: 700;
-      color: var(--text-soft);
-    }
-
-    /* Main 3-Column Scrapbook Layout */
-    .scrapbook-stage {
-      position: relative;
-      z-index: 10;
-      max-width: 1380px;
-      margin: 24px auto 30px;
-      padding: 0 20px;
-      display: grid;
-      grid-template-columns: 1fr minmax(320px, 500px) 1fr;
-      gap: 24px;
-      align-items: start;
-    }
-
-    /* Left & Right Scattered Polaroid Columns */
-    .side-column {
-      display: flex;
-      flex-direction: column;
-      gap: 24px;
-      padding-top: 10px;
-    }
-
-    .polaroid {
+      width: 102px;
+      height: 102px;
       background: #ffffff;
-      border-radius: 16px;
-      padding: 10px 10px 28px 10px;
+      padding: 5px 5px 14px 5px;
+      border-radius: 12px;
       border: 2px solid var(--border-pink);
-      box-shadow: 0 10px 25px rgba(255, 105, 180, 0.18);
-      cursor: pointer;
-      transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
-      position: relative;
-      width: 195px;
-    }
-
-    .polaroid::before {
-      content: "🎀";
-      position: absolute;
-      top: -12px;
-      left: 50%;
-      transform: translateX(-50%);
-      font-size: 1.15rem;
-      filter: drop-shadow(0 2px 3px rgba(0,0,0,0.1));
-    }
-
-    .polaroid:hover {
-      transform: scale(1.08) rotate(0deg) !important;
-      box-shadow: 0 16px 34px rgba(255, 46, 85, 0.26);
-      z-index: 25;
-    }
-
-    .photo-slot {
-      width: 100%;
-      aspect-ratio: 1 / 1;
-      border-radius: 10px;
-      background: linear-gradient(145deg, #fff0f7, #ffe0ef);
-      border: 2px dashed #ff9ecb;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
+      box-shadow: 0 10px 22px rgba(255, 105, 180, 0.18);
       overflow: hidden;
-      position: relative;
+      animation: bgPhotoDrift 8s infinite ease-in-out;
     }
 
-    .photo-slot img {
+    .bg-pic-card img {
       width: 100%;
       height: 100%;
       object-fit: cover;
+      border-radius: 8px;
       display: block;
     }
 
-    .photo-placeholder {
+    .bg-pic-card:nth-child(1) { top: 6%; left: 4%; animation-delay: 0s; }
+    .bg-pic-card:nth-child(2) { top: 8%; right: 5%; animation-delay: -1.1s; }
+    .bg-pic-card:nth-child(3) { top: 28%; left: 2%; animation-delay: -2.2s; }
+    .bg-pic-card:nth-child(4) { top: 30%; right: 3%; animation-delay: -3.3s; }
+    .bg-pic-card:nth-child(5) { top: 52%; left: 5%; animation-delay: -4.4s; }
+    .bg-pic-card:nth-child(6) { top: 54%; right: 4%; animation-delay: -5.5s; }
+    .bg-pic-card:nth-child(7) { bottom: 14%; left: 4%; animation-delay: -6.6s; }
+    .bg-pic-card:nth-child(8) { bottom: 14%; right: 5%; animation-delay: -7.2s; }
+    .bg-pic-card:nth-child(9) { bottom: 4%; left: 50%; transform: translateX(-50%); width: 88px; height: 88px; animation-delay: -1.8s; }
+
+    @keyframes bgPhotoDrift {
+      0%, 100% { transform: translateY(0px) rotate(-5deg); }
+      50% { transform: translateY(-16px) rotate(6deg); }
+    }
+
+    /* Floating Hello Kitties */
+    .floating-kitties {
+      position: fixed;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .floating-kitty {
+      position: absolute;
+      font-size: 1.5rem;
+      opacity: 0.6;
+      animation: kittyFloat 8s infinite ease-in-out;
+      user-select: none;
+    }
+
+    @keyframes kittyFloat {
+      0%, 100% { transform: translateY(0px) rotate(-6deg); }
+      50% { transform: translateY(-16px) rotate(8deg); }
+    }
+
+    /* Main Stage */
+    .stage {
+      position: relative;
+      z-index: 10;
+      min-height: 100vh;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      color: #e06d9f;
-      font-size: 1.8rem;
-      opacity: 0.75;
+      padding: 24px 16px;
+      gap: 18px;
     }
 
-    .left-col .polaroid:nth-child(1) { align-self: flex-start; transform: rotate(-6deg); }
-    .left-col .polaroid:nth-child(2) { align-self: flex-end; transform: rotate(5deg); margin-right: 12px; }
-    .left-col .polaroid:nth-child(3) { align-self: flex-start; transform: rotate(4deg); margin-left: 8px; }
-    .left-col .polaroid:nth-child(4) { align-self: flex-end; transform: rotate(-5deg); }
-    .left-col .polaroid:nth-child(5) { align-self: flex-start; transform: rotate(6deg); margin-left: 16px; }
-
-    .right-col .polaroid:nth-child(1) { align-self: flex-end; transform: rotate(6deg); }
-    .right-col .polaroid:nth-child(2) { align-self: flex-start; transform: rotate(-5deg); margin-left: 12px; }
-    .right-col .polaroid:nth-child(3) { align-self: flex-end; transform: rotate(-4deg); margin-right: 8px; }
-    .right-col .polaroid:nth-child(4) { align-self: flex-start; transform: rotate(5deg); }
-    .right-col .polaroid:nth-child(5) { align-self: flex-end; transform: rotate(-6deg); margin-right: 16px; }
-
-    /* Center Hero Card */
-    .center-card {
-      background: var(--card-white);
-      border-radius: 32px;
-      border: 3.5px solid var(--hk-pink);
-      box-shadow: 0 18px 45px rgba(255, 105, 180, 0.25);
-      padding: 28px 24px 32px;
+    /* 1. Pink Square Hello Kitty Lock Box */
+    .lock-square-box {
+      width: 310px;
+      min-height: 310px;
+      background: linear-gradient(160deg, #ff9fd0 0%, #ff69b4 55%, #ff4d94 100%);
+      border: 4px solid #ffffff;
+      border-radius: 28px;
+      box-shadow: 0 20px 44px rgba(255, 46, 85, 0.28);
+      padding: 22px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
       text-align: center;
-      position: relative;
-      overflow: hidden;
+      color: #ffffff;
+      cursor: default;
+      user-select: none;
     }
 
-    .center-card::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 12px;
-      background: repeating-linear-gradient(
-        90deg,
-        var(--hk-pink) 0px,
-        var(--hk-pink) 18px,
-        #ffffff 18px,
-        #ffffff 36px,
-        var(--hk-red) 36px,
-        var(--hk-red) 54px,
-        #ffffff 54px,
-        #ffffff 72px
-      );
+    .lock-square-box.hidden {
+      display: none;
     }
 
-    .hk-emblem {
-      width: 112px;
-      height: 92px;
-      margin: 6px auto 8px;
-      display: block;
-      filter: drop-shadow(0 6px 12px rgba(255, 105, 180, 0.25));
-      animation: bounceKitty 3s infinite ease-in-out;
+    .lock-square-box.shake {
+      animation: shakeBox 0.36s ease;
     }
 
-    @keyframes bounceKitty {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-6px); }
+    @keyframes shakeBox {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-9px); }
+      50% { transform: translateX(9px); }
+      75% { transform: translateX(-6px); }
     }
 
-    .pookie-badge {
-      display: inline-block;
-      background: #ffe3f1;
-      color: var(--hk-red);
-      font-family: 'Fredoka', sans-serif;
-      font-weight: 600;
-      font-size: 0.85rem;
-      padding: 5px 14px;
-      border-radius: 999px;
-      border: 1.5px solid var(--hk-soft-pink);
-      margin-bottom: 10px;
-      letter-spacing: 0.4px;
-    }
-
-    h1 {
-      font-family: 'Fredoka', sans-serif;
-      font-size: 2.3rem;
-      line-height: 1.15;
-      color: var(--hk-red);
-      text-shadow: 2px 2px 0px #ffd6e9;
+    .lock-hk-icon {
+      width: 84px;
+      height: 68px;
       margin-bottom: 6px;
+      filter: drop-shadow(0 4px 8px rgba(74, 30, 52, 0.22));
     }
 
-    .nickname-tag {
+    .lock-label {
       font-family: 'Fredoka', sans-serif;
       font-size: 1.15rem;
-      font-weight: 600;
-      color: var(--hk-pink);
-      margin-bottom: 20px;
+      margin-bottom: 4px;
+      text-shadow: 0 2px 6px rgba(74, 30, 52, 0.2);
     }
 
-    /* Interactive Envelope Letter */
-    .envelope-box {
-      background: linear-gradient(180deg, #fff5fa 0%, #ffe8f3 100%);
-      border: 2.5px dashed var(--hk-pink);
-      border-radius: 22px;
-      padding: 18px;
-      margin-bottom: 22px;
-      cursor: pointer;
-      transition: all 0.25s ease;
+    .lock-hint {
+      font-size: 0.85rem;
+      font-weight: 700;
+      opacity: 0.95;
+      margin-bottom: 12px;
     }
 
-    .envelope-box:hover {
-      background: #fff0f7;
-      transform: translateY(-2px);
-    }
-
-    .envelope-icon {
-      font-size: 2.4rem;
-      display: block;
-      margin-bottom: 6px;
-      transition: transform 0.3s ease;
-    }
-
-    .envelope-box.open .envelope-icon {
-      transform: scale(1.1) rotate(-6deg);
-    }
-
-    .envelope-prompt {
+    .pass-input {
+      width: 130px;
+      text-align: center;
       font-family: 'Fredoka', sans-serif;
-      font-size: 1.05rem;
-      color: var(--hk-red);
-      font-weight: 600;
+      font-size: 1.3rem;
+      font-weight: 700;
+      letter-spacing: 4px;
+      color: var(--text-main);
+      background: #ffffff;
+      border: 2.5px solid #ffd6e9;
+      border-radius: 14px;
+      padding: 8px 10px;
+      outline: none;
+      margin-bottom: 10px;
     }
 
-    .letter-content {
+    .pass-input:focus {
+      border-color: var(--hk-yellow);
+    }
+
+    .unlock-btn {
+      background: #ffffff;
+      color: var(--hk-red);
+      border: none;
+      border-radius: 999px;
+      padding: 8px 20px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 6px 14px rgba(74, 30, 52, 0.18);
+      transition: transform 0.2s ease;
+    }
+
+    .unlock-btn:hover {
+      transform: scale(1.05);
+    }
+
+    .lock-error {
+      min-height: 20px;
+      margin-top: 8px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #fff3b0;
+    }
+
+    /* 2. Flying & Gently Floating Letter Card */
+    .letter-stage {
+      display: none;
+      width: 100%;
+      max-width: 430px;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .letter-stage.active {
+      display: flex;
+      animation: flyFromBox 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes flyFromBox {
+      0% {
+        opacity: 0;
+        transform: translateY(90px) scale(0.45) rotate(-8deg);
+      }
+      70% {
+        opacity: 1;
+        transform: translateY(-10px) scale(1.03) rotate(2deg);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1) rotate(0deg);
+      }
+    }
+
+    .floating-letter-card {
+      width: 100%;
+      background: #fffdf9;
+      border: 3px solid var(--hk-pink);
+      border-radius: 24px;
+      padding: 22px 18px;
+      text-align: center;
+      box-shadow: 0 16px 36px rgba(255, 105, 180, 0.25);
+      cursor: pointer;
+      position: relative;
+      animation: gentleLetterFloat 4.2s ease-in-out infinite;
+    }
+
+    @keyframes gentleLetterFloat {
+      0%, 100% { transform: translateY(0px) rotate(-1deg); }
+      50% { transform: translateY(-10px) rotate(1.2deg); }
+    }
+
+    .floating-letter-card::before {
+      content: "💌";
+      position: absolute;
+      top: -16px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 1.65rem;
+    }
+
+    .letter-tap-badge {
+      display: inline-block;
+      background: #ffe5f2;
+      color: var(--hk-red);
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.82rem;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .bday-title {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.75rem;
+      color: var(--hk-red);
+      text-shadow: 1.5px 1.5px 0 #ffd6e9;
+      margin-bottom: 4px;
+    }
+
+    .bday-sub {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.96rem;
+      color: var(--hk-pink);
+      margin-bottom: 12px;
+    }
+
+    /* Photo shown when letter is clicked */
+    .letter-reveal-area {
+      display: none;
+      margin-top: 10px;
+      animation: fadeInSoft 0.35s ease;
+    }
+
+    .letter-reveal-area.open {
+      display: block;
+    }
+
+    @keyframes fadeInSoft {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .featured-pic-box {
+      width: 175px;
+      height: 175px;
+      margin: 0 auto 14px;
+      border-radius: 16px;
+      padding: 6px;
+      background: #ffffff;
+      border: 2px solid var(--border-pink);
+      box-shadow: 0 8px 18px rgba(255, 105, 180, 0.16);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .featured-pic-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 11px;
+      display: block;
+    }
+
+    /* Full Letter Paper */
+    .full-letter-paper {
       display: none;
       text-align: left;
-      margin-top: 14px;
-      background: #ffffff;
+      background: #fff8fc;
+      background-image: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 27px,
+        #f4d8e6 28px
+      );
+      border: 2px solid #f7c3dc;
       border-radius: 16px;
-      padding: 18px;
-      border: 2px solid #ffc7e2;
-      box-shadow: 0 6px 18px rgba(255, 105, 180, 0.14);
-      animation: popIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+      padding: 16px 14px;
+      margin-top: 12px;
+      margin-bottom: 12px;
     }
 
-    .letter-content.open {
+    .full-letter-paper.open {
       display: block;
+      animation: fadeInSoft 0.35s ease;
     }
 
-    @keyframes popIn {
-      from { opacity: 0; transform: scale(0.92); }
-      to { opacity: 1; transform: scale(1); }
-    }
-
-    .letter-message {
-      font-size: 1.04rem;
-      line-height: 1.65;
+    .full-letter-text {
+      font-size: 0.98rem;
+      line-height: 28px;
       font-weight: 600;
       color: var(--text-main);
       white-space: pre-line;
     }
 
-    /* KFC Fries Interactive Treat Section */
-    .kfc-section {
-      background: #fff8fb;
-      border: 2px solid #ffd1e6;
-      border-radius: 20px;
-      padding: 16px;
-      margin-bottom: 18px;
-    }
-
-    .kfc-btn {
+    .btn-pink {
       background: linear-gradient(135deg, #ff2e55, #ff69b4);
       color: #ffffff;
       border: none;
       border-radius: 999px;
-      padding: 12px 22px;
+      padding: 10px 20px;
       font-family: 'Fredoka', sans-serif;
-      font-size: 1.02rem;
+      font-size: 0.95rem;
       font-weight: 600;
       cursor: pointer;
-      box-shadow: 0 6px 18px rgba(255, 46, 85, 0.3);
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: 0 6px 16px rgba(255, 46, 85, 0.28);
+      transition: transform 0.2s ease;
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      justify-content: center;
+      gap: 6px;
     }
 
-    .kfc-btn:hover {
-      transform: scale(1.04);
-      box-shadow: 0 8px 22px rgba(255, 46, 85, 0.38);
+    .btn-pink:hover {
+      transform: translateY(-2px) scale(1.03);
     }
 
-    .kfc-btn:active {
-      transform: scale(0.96);
+    .btn-light {
+      background: #ffe8f3;
+      color: var(--text-main);
+      border: 2px solid var(--border-pink);
+      border-radius: 999px;
+      padding: 9px 18px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
     }
 
-    .fries-counter {
-      margin-top: 10px;
+    .btn-light:hover {
+      background: #ffd2e8;
+      transform: translateY(-2px);
+    }
+
+    /* Direct KFC & Interactive Hello Kitty Panel after letter */
+    .final-interactive-box {
+      display: none;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.96);
+      border: 2.5px solid var(--hk-pink);
+      border-radius: 22px;
+      padding: 16px;
+      box-shadow: 0 12px 28px var(--shadow-pink);
+      text-align: center;
+    }
+
+    .final-interactive-box.active {
+      display: block;
+      animation: fadeInSoft 0.4s ease;
+    }
+
+    .kfc-row {
+      margin-bottom: 12px;
+    }
+
+    .kfc-counter-text {
+      margin-top: 8px;
       font-size: 0.92rem;
       font-weight: 700;
       color: var(--hk-red);
     }
 
-    /* Extra Celebration Buttons */
-    .party-actions {
-      display: flex;
-      justify-content: center;
-      gap: 10px;
-      flex-wrap: wrap;
+    .kitty-zone {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 2px dashed #ffc7e2;
     }
 
-    .mini-pill-btn {
-      background: #ffe6f2;
-      color: var(--text-main);
-      border: 2px solid var(--border-pink);
-      border-radius: 999px;
-      padding: 8px 16px;
-      font-family: 'Fredoka', sans-serif;
-      font-size: 0.9rem;
-      font-weight: 600;
+    .kitty-svg {
+      width: 136px;
+      height: 110px;
       cursor: pointer;
-      transition: all 0.2s ease;
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+      filter: drop-shadow(0 6px 12px rgba(255, 105, 180, 0.25));
+      user-select: none;
     }
 
-    .mini-pill-btn:hover {
-      background: #ffd1e8;
-      transform: translateY(-2px);
+    .kitty-svg:hover {
+      transform: scale(1.06);
     }
 
-    /* Falling Fries / Confetti Particles */
-    .falling-treat {
+    .kitty-svg.bounce {
+      transform: scale(1.14) rotate(-4deg);
+    }
+
+    .eye-open { display: block; }
+    .eye-blink { display: none; }
+    .mouth-normal { display: block; }
+    .mouth-smile { display: none; }
+    .blush-cheek { opacity: 0.3; transition: opacity 0.25s ease; }
+
+    .kitty-svg.blushing .blush-cheek { opacity: 1; }
+    .kitty-svg.blushing .mouth-normal { display: none; }
+    .kitty-svg.blushing .mouth-smile { display: block; }
+    .kitty-svg.blinking .eye-open { display: none; }
+    .kitty-svg.blinking .eye-blink { display: block; }
+
+    .kitty-status {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.96rem;
+      color: var(--hk-red);
+      margin-top: 4px;
+    }
+
+    .kitty-tip {
+      font-size: 0.82rem;
+      color: var(--text-soft);
+      font-weight: 600;
+    }
+
+    /* Falling treats & Hello Kitties */
+    .falling-item {
       position: fixed;
       top: -40px;
       font-size: 1.8rem;
       z-index: 999;
       pointer-events: none;
-      animation: fallDown 2.6s linear forwards;
+      animation: fallDown 2.7s linear forwards;
     }
 
     @keyframes fallDown {
@@ -406,159 +516,70 @@
       100% { transform: translateY(105vh) rotate(360deg); opacity: 0; }
     }
 
-    /* Lightbox Modal for Viewing Full Photo */
-    .lightbox {
-      position: fixed;
-      inset: 0;
-      background: rgba(74, 30, 52, 0.72);
-      backdrop-filter: blur(6px);
-      z-index: 100;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-    }
-
-    .lightbox.active {
-      display: flex;
-    }
-
-    .lightbox-card {
-      background: #ffffff;
-      border-radius: 24px;
-      border: 4px solid var(--hk-pink);
-      padding: 16px;
-      max-width: 92vw;
-      max-height: 88vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 12px;
-      box-shadow: 0 20px 50px rgba(0,0,0,0.3);
-      position: relative;
-    }
-
-    .lightbox-card img {
-      max-width: 100%;
-      max-height: 68vh;
-      border-radius: 14px;
-      object-fit: contain;
-    }
-
-    .lightbox-controls {
-      display: flex;
-      gap: 10px;
-    }
-
-    .hk-bow-pin {
-      position: absolute;
-      top: -18px;
-      right: -12px;
-      font-size: 2.2rem;
-      transform: rotate(15deg);
-    }
-
-    /* Custom Credit Footer */
+    /* Credit Footer */
     .credit-footer {
-      position: relative;
-      z-index: 20;
       text-align: center;
-      padding: 10px 16px 36px;
+      padding-top: 2px;
     }
 
-    .credit-badge {
+    .credit-card {
       display: inline-flex;
       flex-direction: column;
       align-items: center;
-      gap: 4px;
-      background: rgba(255, 255, 255, 0.9);
+      gap: 2px;
+      background: rgba(255, 255, 255, 0.93);
       border: 2px solid var(--border-pink);
-      border-radius: 20px;
-      padding: 10px 22px;
+      border-radius: 18px;
+      padding: 8px 18px;
       box-shadow: 0 8px 20px var(--shadow-pink);
     }
 
-    .credit-insta {
+    .credit-link {
       font-family: 'Fredoka', sans-serif;
-      font-size: 0.98rem;
+      font-size: 0.94rem;
       font-weight: 600;
       color: var(--hk-red);
       text-decoration: none;
-      transition: transform 0.2s ease;
     }
 
-    .credit-insta:hover {
-      transform: scale(1.05);
+    .credit-link:hover {
       text-decoration: underline;
     }
 
-    .credit-studio {
+    .credit-name {
       font-family: 'Fredoka', sans-serif;
-      font-size: 0.95rem;
+      font-size: 0.88rem;
       font-weight: 700;
       color: var(--text-main);
     }
 
-    /* Responsive Mobile Layout */
-    @media (max-width: 1024px) {
-      .scrapbook-stage {
-        grid-template-columns: 1fr;
-        max-width: 680px;
+    @media (max-width: 640px) {
+      .bg-pic-card {
+        width: 78px;
+        height: 78px;
+        opacity: 0.72;
       }
 
-      .center-card {
-        order: 1;
-      }
-
-      .left-col {
-        order: 2;
-      }
-
-      .right-col {
-        order: 3;
-      }
-
-      .side-column {
-        flex-direction: row;
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 18px;
-      }
-
-      .polaroid {
-        width: 150px;
-        padding: 9px 9px 32px 9px;
-      }
-
-      .left-col .polaroid,
-      .right-col .polaroid {
-        margin: 0 !important;
-        align-self: auto !important;
+      .bg-pic-card:nth-child(9) {
+        width: 70px;
+        height: 70px;
       }
     }
   </style>
 </head>
 <body>
 
-  <!-- Floating cute background icons -->
-  <div class="floating-bg" id="floatingBg"></div>
+  <!-- Background Floating Photos (9 photos) -->
+  <div class="bg-floating-photos" id="bgFloatingPhotos"></div>
 
-  <!-- Top Hint Pill -->
-  <div class="top-bar">
-    <div class="control-pill">
-      <span class="hint-text">Tap any frame to view full pic ✨</span>
-    </div>
-  </div>
+  <!-- Floating Hello Kitties -->
+  <div class="floating-kitties" id="floatingKitties"></div>
 
-  <!-- Main 3-Column Layout: Left Scattered Pics | Center Card | Right Scattered Pics -->
-  <main class="scrapbook-stage">
-    <!-- Left 5 Scattered Polaroids -->
-    <section class="side-column left-col" id="leftPhotos"></section>
+  <main class="stage">
 
-    <!-- Center Hello Kitty Birthday Card -->
-    <section class="center-card">
-      <!-- Custom Hello Kitty SVG -->
-      <svg class="hk-emblem" viewBox="0 0 220 175" xmlns="http://www.w3.org/2000/svg">
+    <!-- 1. Pink Square Hello Kitty Lock Box (Password: 21) -->
+    <section class="lock-square-box" id="lockSquareBox" onclick="handleLockBoxClick(event)">
+      <svg class="lock-hk-icon" viewBox="0 0 220 175" xmlns="http://www.w3.org/2000/svg">
         <path d="M45 65 L32 18 L78 38 Z" fill="#ffffff" stroke="#4a1e34" stroke-width="5" stroke-linejoin="round"/>
         <path d="M175 65 L188 18 L142 38 Z" fill="#ffffff" stroke="#4a1e34" stroke-width="5" stroke-linejoin="round"/>
         <ellipse cx="110" cy="102" rx="82" ry="62" fill="#ffffff" stroke="#4a1e34" stroke-width="5"/>
@@ -580,61 +601,123 @@
         </g>
       </svg>
 
-      <div class="pookie-badge">🎀 POOKIE BIRTHDAY EDITION 🎀</div>
-      <h1>Happy Birthday Gungun!</h1>
-      <div class="nickname-tag">aka Goon² • Bestie Forever 🩷</div>
+      <div class="lock-label">🎀 Hello Kitty Lock Box 🎀</div>
+      <div class="lock-hint">Clicking won't open it — enter code & hit Enter</div>
 
-      <!-- Interactive Envelope -->
-      <div class="envelope-box" id="envelopeBox" onclick="toggleLetter()">
-        <span class="envelope-icon" id="envelopeIcon">💌</span>
-        <div class="envelope-prompt" id="envelopePrompt">Tap to open your bday letter, Goon²</div>
-        <div class="letter-content" id="letterContent">
-          <p class="letter-message">hilol goon² happy birthday thanks for being my best friend nigger you helped me alot in my life i wish we can be best friends forever tr future joss hok,kfc fries khabi beshi koira😂 ekhon treat hishebe kfc patha amar ekhane address ditasi, jokes apart ilysm bhaiii &lt;3</p>
-        </div>
-      </div>
+      <input
+        type="password"
+        inputmode="numeric"
+        maxlength="4"
+        class="pass-input"
+        id="passInput"
+        placeholder="••"
+        onkeydown="handlePassKeydown(event)"
+      />
 
-      <!-- KFC Fries Interactive Section -->
-      <div class="kfc-section">
-        <button class="kfc-btn" onclick="sendKfcFries()">
-          🍟 Send KFC Fries Treat! 🍟
-        </button>
-        <div class="fries-counter" id="friesCounter">
-          KFC Fries Buckets Owed: <strong>1</strong> 🍟
-        </div>
-      </div>
+      <button type="button" class="unlock-btn" onclick="verifyPassword()">
+        Unlock ✨
+      </button>
 
-      <!-- Extra Celebration Button -->
-      <div class="party-actions">
-        <button class="mini-pill-btn" onclick="launchPartyShower()">
-          🎀 Hello Kitty Shower
-        </button>
-      </div>
+      <div class="lock-error" id="lockError"></div>
     </section>
 
-    <!-- Right 5 Scattered Polaroids -->
-    <section class="side-column right-col" id="rightPhotos"></section>
-  </main>
+    <!-- 2. Flying Floating Letter + Happy Birthday Gungun + See Letter + KFC & Interactive Hello Kitty -->
+    <section class="letter-stage" id="letterStage">
 
-  <!-- Custom Credit Footer -->
-  <footer class="credit-footer">
-    <div class="credit-badge">
-      <a class="credit-insta" href="https://instagram.com/mitush_alive" target="_blank" rel="noopener noreferrer">
-        🎀 Credit: insta @mitush_alive
-      </a>
-      <div class="credit-studio">Mayer dowa iditing sentar😈✌️</div>
-    </div>
-  </footer>
+      <div class="floating-letter-card" id="floatingLetterCard" onclick="handleLetterCardClick()">
+        <div class="letter-tap-badge" id="letterBadge">Tap the floating letter ✨</div>
+        <div class="bday-title">Happy Birthday Gungun!</div>
+        <div class="bday-sub">aka Goon² • Bestie Forever 🩷</div>
 
-  <!-- Lightbox Modal (Only Close Button) -->
-  <div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
-    <div class="lightbox-card" onclick="event.stopPropagation()">
-      <span class="hk-bow-pin">🎀</span>
-      <img id="lightboxImg" src="" alt="" />
-      <div class="lightbox-controls">
-        <button class="mini-pill-btn" onclick="closeLightbox()">✕ Close</button>
+        <!-- Revealed when letter is clicked -->
+        <div class="letter-reveal-area" id="letterRevealArea">
+          <div class="featured-pic-box" id="featuredPicBox"></div>
+
+          <button type="button" class="btn-pink" onclick="showSeeLetter(event)">
+            📜 See Letter
+          </button>
+
+          <!-- Actual Letter Body -->
+          <div class="full-letter-paper" id="fullLetterPaper" onclick="event.stopPropagation()">
+            <p class="full-letter-text">hilol mammmmaaa happy birthdayyyyy i wish tor life shobshomoy positivity te jaak  and btw ami eida banaisi yayy 😛 always duwa kori bkc tui jaate happy thakos baap and kfc fries khais cuz ke ep chi gud por eld 🤤🤤 and amare kfc te treat dis pls🥺✌🏻 jokes apart din ta anonde kaata amar life er biggest part tui, lysm bhaiii &lt;3</p>
+          </div>
+        </div>
       </div>
-    </div>
-  </div>
+
+      <!-- Direct KFC Fries & Interactive Hello Kitty After See Letter -->
+      <div class="final-interactive-box" id="finalInteractiveBox">
+        <div class="kfc-row">
+          <button type="button" class="btn-pink" onclick="sendKfcTreat()">
+            🍟 KFC Fries Treat 🍟
+          </button>
+          <div class="kfc-counter-text" id="kfcCounterText">
+            KFC Fries Buckets Owed: <strong>1</strong> 🍟
+          </div>
+        </div>
+
+        <div class="kitty-zone">
+          <svg
+            class="kitty-svg"
+            id="helloKittyInteractive"
+            viewBox="0 0 220 175"
+            xmlns="http://www.w3.org/2000/svg"
+            onclick="playHelloKitty()"
+          >
+            <path d="M45 65 L32 18 L78 38 Z" fill="#ffffff" stroke="#4a1e34" stroke-width="5" stroke-linejoin="round"/>
+            <path d="M175 65 L188 18 L142 38 Z" fill="#ffffff" stroke="#4a1e34" stroke-width="5" stroke-linejoin="round"/>
+            <ellipse cx="110" cy="102" rx="82" ry="62" fill="#ffffff" stroke="#4a1e34" stroke-width="5"/>
+
+            <g class="eye-open">
+              <ellipse cx="78" cy="106" rx="6.5" ry="9" fill="#4a1e34"/>
+              <ellipse cx="142" cy="106" rx="6.5" ry="9" fill="#4a1e34"/>
+            </g>
+
+            <g class="eye-blink">
+              <path d="M70 107 Q78 100 86 107" fill="none" stroke="#4a1e34" stroke-width="4.5" stroke-linecap="round"/>
+              <path d="M134 107 Q142 100 150 107" fill="none" stroke="#4a1e34" stroke-width="4.5" stroke-linecap="round"/>
+            </g>
+
+            <ellipse class="blush-cheek" cx="62" cy="119" rx="11" ry="6.5" fill="#ff7eb6"/>
+            <ellipse class="blush-cheek" cx="158" cy="119" rx="11" ry="6.5" fill="#ff7eb6"/>
+
+            <ellipse cx="110" cy="117" rx="8" ry="5.5" fill="#ffd644" stroke="#4a1e34 5.5" fill="#ffd644" stroke="#4a1e34" stroke-width="3.5"/>
+
+            <path class="mouth-normal" d="M104 127 Q110 131 116 127" fill="none" stroke="#4a1e34" stroke-width="3.5" stroke-linecap="round"/>
+            <path class="mouth-smile" d="M100 126 Q110 137 120 126" fill="none" stroke="#ff2e55" stroke-width="4" stroke-linecap="round"/>
+
+            <line x1="18" y1="95" x2="46" y2="100" stroke="#4a1e34" stroke-width="4.5" stroke-linecap="round"/>
+            <line x1="14" y1="112" x2="44" y2="112" stroke="#4a1e34" stroke-width="4.5" stroke-linecap="round"/>
+            <line x1="22" y1="129" x2="48" y2="123" stroke="#4a1e34" stroke-width="4.5" stroke-linecap="round"/>
+            <line x1="202" y1="95" x2="174" y2="100" stroke="#4a1e34" stroke-width="4.5" stroke-linecap="round"/>
+            <line x1="206" y1="112" x2="176" y2="112" stroke="#4a1e34" stroke-width="4.5" stroke-linecap="round"/>
+            <line x1="198" y1="129" x2="172" y2="123" stroke="#4a1e34" stroke-width="4.5" stroke-linecap="round"/>
+
+            <g transform="translate(148, 42) rotate(22)">
+              <ellipse cx="-18" cy="0" rx="18" ry="14" fill="#ff2e55" stroke="#4a1e34" stroke-width="4.5"/>
+              <ellipse cx="18" cy="0" rx="18" ry="14" fill="#ff2e55" stroke="#4a1e34" stroke-width="4.5"/>
+              <circle cx="-13" cy="0" r="5" fill="#ff69b4"/>
+              <circle cx="13" cy="0" r="5" fill="#ff69b4"/>
+              <circle cx="0" cy="0" r="10" fill="#ff2e55" stroke="#4a1e34" stroke-width="4.5"/>
+            </g>
+          </svg>
+          <div class="kitty-status" id="kittyStatus">Hello Kitty says hi! 🎀</div>
+          <div class="kitty-tip">Tap Hello Kitty to blink, blush & smile</div>
+        </div>
+      </div>
+
+      <!-- Credit -->
+      <footer class="credit-footer">
+        <div class="credit-card">
+          <a class="credit-link" href="https://instagram.com/mitush_alive" target="_blank" rel="noopener noreferrer">
+            🎀 insta @mitush_alive
+          </a>
+          <div class="credit-name">Mayer dowa iditing sentar😈✌️</div>
+        </div>
+      </footer>
+
+    </section>
+
+  </main>
 
   <script>
     const PHOTOS = [
@@ -650,150 +733,189 @@
       "IMG_20261208_124249_165.jpg"
     ];
 
+    const SECRET_CODE = "21";
     let friesCount = 1;
+    let kittyClicks = 0;
 
-    // Render floating background icons
-    function initFloatingBg() {
-      const container = document.getElementById('floatingBg');
-      const icons = ['🎀', '🩷', '🌸', '🐱', '🍓', '✨'];
-      for (let i = 0; i < 18; i++) {
-        const el = document.createElement('div');
-        el.className = 'float-item';
-        el.textContent = icons[i % icons.length];
-        el.style.left = `${(Math.random() * 96)}%`;
-        el.style.top = `${(Math.random() * 94)}%`;
-        el.style.animationDelay = `${(Math.random() * 6)}s`;
-        container.appendChild(el);
+    const kittyLines = [
+      "Blush & smile! Happy Birthday Goon² 🥰🎀",
+      "Blink-blink! KFC fries treat is on the way 😋🍟",
+      "Besties forever! Floating Hello Kitties everywhere 🩷✨"
+    ];
+
+    // Prevent opening just by clicking the square box directly
+    function handleLockBoxClick(event) {
+      const box = document.getElementById('lockSquareBox');
+      const input = document.getElementById('passInput');
+      if (event.target.tagName !== 'INPUT' && event.target.tagName !== 'BUTTON') {
+        if (input) input.focus();
+        triggerBoxShake(box, "Enter code 21 & press Enter!");
       }
     }
 
-    // Build polaroid card
-    function createPolaroidCard(index) {
-      const card = document.createElement('div');
-      card.className = 'polaroid';
-      card.onclick = () => handleSlotClick(index);
+    function handlePassKeydown(event) {
+      if (event.key === 'Enter') {
+        event.preventDefault();
+        verifyPassword();
+      }
+    }
 
-      const slot = document.createElement('div');
-      slot.className = 'photo-slot';
+    function verifyPassword() {
+      const input = document.getElementById('passInput');
+      const box = document.getElementById('lockSquareBox');
+      const err = document.getElementById('lockError');
+      const stage = document.getElementById('letterStage');
+      const bgPhotos = document.getElementById('bgFloatingPhotos');
 
-      const imgSrc = PHOTOS[index];
-      if (imgSrc) {
-        const img = document.createElement('img');
-        img.src = imgSrc;
-        img.alt = `Gungun memory ${index + 1}`;
-        // ছবি না পেলে সুন্দর হার্ট দেখাবে
-        img.onerror = () => {
-          slot.innerHTML = `<div class="photo-placeholder"><span>🩷</span></div>`;
-        };
-        slot.appendChild(img);
+      const val = (input ? input.value : '').trim();
+      if (val === SECRET_CODE) {
+        if (err) err.textContent = '';
+        if (box) box.classList.add('hidden');
+        if (bgPhotos) bgPhotos.classList.add('visible');
+        if (stage) stage.classList.add('active');
+        dropBurst(['🎀', '🐱', '🩷', '✨'], 16);
       } else {
-        slot.innerHTML = `<div class="photo-placeholder"><span>🩷</span></div>`;
+        triggerBoxShake(box, "Wrong code! Hint: 21");
       }
-
-      card.appendChild(slot);
-      return card;
     }
 
-    // Render all 10 frames (5 left, 5 right)
-    function renderPolaroids() {
-       const leftCol = document.getElementById('leftPhotos');
-      const rightCol = document.getElementById('rightPhotos');
-      if (!leftCol || !rightCol) return;
+    function triggerBoxShake(box, message) {
+      const err = document.getElementById('lockError');
+      if (err) err.textContent = message;
+      if (box) {
+        box.classList.remove('shake');
+        void box.offsetWidth;
+        box.classList.add('shake');
+      }
+    }
 
-      leftCol.innerHTML = '';
-      rightCol.innerHTML = '';
+    // Render 9 background floating photos (excluding first photo used inside letter)
+    function renderBackgroundPhotos() {
+      const container = document.getElementById('bgFloatingPhotos');
+      if (!container) return;
+      container.innerHTML = '';
 
-      PHOTOS.forEach((src, index) => {
-        const card = createPolaroidCard(index);
-        if (index < 5) {
-          leftCol.appendChild(card);
-        } else {
-          rightCol.appendChild(card);
-        }
+      const bgNine = PHOTOS.slice(1, 10);
+      bgNine.forEach((src, i) => {
+        const card = document.createElement('div');
+        card.className = 'bg-pic-card';
+
+        const img = document.createElement('img');
+        img.src = src;
+        img.alt = `Gungun background memory ${i + 1}`;
+        img.onerror = () => {
+          card.innerHTML = `<div style="height:100%;display:flex;align-items:center;justify-content:center;font-size:1.5rem;">🩷</div>`;
+        };
+        card.appendChild(img);
+        container.appendChild(card);
       });
     }
 
-    // Open full image in lightbox
-    function handleSlotClick(index) {
-      const lightbox = document.getElementById('lightbox');
-      const lightboxImg = document.getElementById('lightboxImg');
-      if (!lightbox || !lightboxImg) return;
+    // Render single featured photo inside letter
+    function renderFeaturedLetterPhoto() {
+      const box = document.getElementById('featuredPicBox');
+      if (!box) return;
+      box.innerHTML = '';
 
-      const src = PHOTOS[index];
-      if (!src) return;
-
-      lightboxImg.src = src;
-      lightboxImg.alt = `Gungun memory ${index + 1}`;
-      lightbox.classList.add('active');
-    }
-
-    // Close lightbox
-    function closeLightbox(event) {
-      const lightbox = document.getElementById('lightbox');
-      if (lightbox) {
-        lightbox.classList.remove('active');
+      const picSrc = PHOTOS[0] || '';
+      if (picSrc) {
+        const img = document.createElement('img');
+        img.src = picSrc;
+        img.alt = "Happy Birthday Gungun";
+        img.onerror = () => {
+          box.innerHTML = `<div style="font-size:2.4rem;">🎀🩷</div>`;
+        };
+        box.appendChild(img);
+      } else {
+        box.innerHTML = `<div style="font-size:2.4rem;">🎀🩷</div>`;
       }
     }
 
-    // Toggle letter box
-    function toggleLetter() {
-      const box = document.getElementById('envelopeBox');
-      const icon = document.getElementById('envelopeIcon');
-      const prompt = document.getElementById('envelopePrompt');
-      const content = document.getElementById('letterContent');
-      if (!box || !content) return;
+    // Floating cute Hello Kitties
+    function initFloatingKitties() {
+      const container = document.getElementById('floatingKitties');
+      if (!container) return;
+      container.innerHTML = '';
 
-      const isOpen = content.classList.toggle('open');
-      box.classList.toggle('open', isOpen);
-      if (icon) icon.textContent = isOpen ? '💖' : '💌';
-      if (prompt) {
-        prompt.textContent = isOpen
-          ? 'Tap to close your bday letter, Goon²'
-          : 'Tap to open your bday letter, Goon²';
+      const icons = ['🐱', '🎀', '🩷', '✨', '🌸'];
+      for (let i = 0; i < 18; i++) {
+        const el = document.createElement('div');
+        el.className = 'floating-kitty';
+        el.textContent = icons[i % icons.length];
+        el.style.left = `${Math.random() * 94}%`;
+        el.style.top = `${Math.random() * 92}%`;
+        el.style.animationDelay = `${Math.random() * 5}s`;
+        el.style.animationDuration = `${7 + Math.random() * 4}s`;
+        container.appendChild(el);
+      }
+
+    // Clicking floating letter reveals Happy Birthday Gungun photo + "See Letter"
+    function handleLetterCardClick() {
+      const reveal = document.getElementById('letterRevealArea');
+      const badge = document.getElementById('letterBadge');
+      if (reveal && !reveal.classList.contains('open')) {
+        reveal.classList.add('open');
+        if (badge) badge.textContent = "Happy Birthday Gungun 🎀";
       }
     }
 
-    // KFC fries button & falling treats
-    function sendKfcFries() {
+    // Clicking "See Letter" opens the letter + direct KFC & Interactive Hello Kitty
+    function showSeeLetter(event) {
+      if (event) event.stopPropagation();
+      const paper = document.getElementById('fullLetterPaper');
+      const finalBox = document.getElementById('finalInteractiveBox');
+      if (paper) paper.classList.add('open');
+      if (finalBox) finalBox.classList.add('active');
+    }
+
+    function sendKfcTreat() {
       friesCount += 1;
-      const counter = document.getElementById('friesCounter');
+      const counter = document.getElementById('kfcCounterText');
       if (counter) {
         counter.innerHTML = `KFC Fries Buckets Owed: <strong>${friesCount}</strong> 🍟`;
       }
-
-      for (let i = 0; i < 14; i++) {
-        setTimeout(() => {
-          const treat = document.createElement('div');
-          treat.className = 'falling-treat';
-          treat.textContent = i % 2 === 0 ? '🍟' : '🍗';
-          treat.style.left = `${Math.random() * 94}%`;
-          treat.style.animationDuration = `${2 + Math.random() * 1.2}s`;
-          document.body.appendChild(treat);
-          setTimeout(() => treat.remove(), 3200);
-        }, i * 80);
-      }
+      dropBurst(['🍟', '🍗'], 14);
     }
 
-    // Hello Kitty party shower
-    function launchPartyShower() {
-      const icons = ['🎀', '🐱', '🩷', '✨', '🌸', '🍓'];
-      for (let i = 0; i < 24; i++) {
+    function playHelloKitty() {
+      const kitty = document.getElementById('helloKittyInteractive');
+      const status = document.getElementById('kittyStatus');
+      if (!kitty) return;
+
+      kitty.classList.add('blinking', 'blushing', 'bounce');
+      if (status) {
+        status.textContent = kittyLines[kittyClicks % kittyLines.length];
+      }
+      kittyClicks += 1;
+
+      dropBurst(['🐱', '🎀', '🩷', '✨'], 12);
+
+      setTimeout(() => kitty.classList.remove('blinking'), 260);
+      setTimeout(() => kitty.classList.remove('bounce'), 380);
+      setTimeout(() => kitty.classList.remove('blushing'), 1500);
+    }
+
+    function dropBurst(list, count) {
+      for (let i = 0; i < count; i++) {
         setTimeout(() => {
           const item = document.createElement('div');
-          item.className = 'falling-treat';
-          item.textContent = icons[i % icons.length];
-          item.style.left = `${Math.random() * 94}%`;
-          item.style.animationDuration = `${2.1 + Math.random() * 1.3}s`;
+          item.className = 'falling-item';
+          item.textContent = list[i % list.length];
+          item.style.left = `${Math.random() * 93}%`;
+          item.style.animationDuration = `${2.1 + Math.random() * 1.1}s`;
           document.body.appendChild(item);
-          setTimeout(() => item.remove(), 3400);
+          setTimeout(() => item.remove(), 3300);
         }, i * 65);
       }
     }
 
     window.addEventListener('DOMContentLoaded', () => {
-      initFloatingBg();
-      renderPolaroids();
+      renderBackgroundPhotos();
+      renderFeaturedLetterPhoto();
+      initFloatingKitties();
     });
   </script>
 </body>
 </html>
+
+    
