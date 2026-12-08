@@ -637,19 +637,18 @@
   </div>
 
   <script>
- 
     const PHOTOS = [
-  "IMG_20261208_124039_181.jpg",
-  "IMG_20261208_124106_505.jpg",
-  "IMG_20261208_124107_985.jpg",
-  "IMG_20261208_124116_803.jpg",
-  "IMG_20261208_124118_280.jpg",
-  "IMG_20261208_124123_161.jpg",
-  "IMG_20261208_124229_137.jpg",
-  "IMG_20261208_124236_421.jpg",
-  "IMG_20261208_124238_327.jpg",
-  "IMG_20261208_124249_165.jpg"
-];
+      "IMG_20261208_124039_181.jpg",
+      "IMG_20261208_124106_505.jpg",
+      "IMG_20261208_124107_985.jpg",
+      "IMG_20261208_124116_803.jpg",
+      "IMG_20261208_124118_280.jpg",
+      "IMG_20261208_124123_161.jpg",
+      "IMG_20261208_124229_137.jpg",
+      "IMG_20261208_124236_421.jpg",
+      "IMG_20261208_124238_327.jpg",
+      "IMG_20261208_124249_165.jpg"
+    ];
 
     let friesCount = 1;
 
@@ -697,76 +696,104 @@
 
     // Render all 10 frames (5 left, 5 right)
     function renderPolaroids() {
-  const leftCol = document.getElementById('leftPhotos');
-  const rightCol = document.getElementById('rightPhotos');
-  if (!leftCol || !rightCol) return;
+       const leftCol = document.getElementById('leftPhotos');
+      const rightCol = document.getElementById('rightPhotos');
+      if (!leftCol || !rightCol) return;
 
-  leftCol.innerHTML = '';
-  rightCol.innerHTML = '';
+      leftCol.innerHTML = '';
+      rightCol.innerHTML = '';
 
-  PHOTOS.forEach((src, index) => {
-    const card = createPolaroidCard(index);
-    if (index % 2 === 0) {
-      leftCol.appendChild(card);
-    } else {
-      rightCol.appendChild(card);
+      PHOTOS.forEach((src, index) => {
+        const card = createPolaroidCard(index);
+        if (index < 5) {
+          leftCol.appendChild(card);
+        } else {
+          rightCol.appendChild(card);
+        }
+      });
     }
-  });
-}
 
-function handleSlotClick(index) {
-  const lightbox = document.getElementById('lightbox');
-  const lightboxImg = document.getElementById('lightboxImg');
-  if (!lightbox || !lightboxImg) return;
+    // Open full image in lightbox
+    function handleSlotClick(index) {
+      const lightbox = document.getElementById('lightbox');
+      const lightboxImg = document.getElementById('lightboxImg');
+      if (!lightbox || !lightboxImg) return;
 
-  lightboxImg.src = PHOTOS[index] || '';
-  lightboxImg.alt = `Gungun memory ${index + 1}`;
-  lightbox.classList.add('active');
-}
+      const src = PHOTOS[index];
+      if (!src) return;
 
-function closeLightbox() {
-  const lightbox = document.getElementById('lightbox');
-  if (lightbox) {
-    lightbox.classList.remove('active');
-  }
-}
+      lightboxImg.src = src;
+      lightboxImg.alt = `Gungun memory ${index + 1}`;
+      lightbox.classList.add('active');
+    }
 
-function toggleLetter() {
-  const envelope = document.getElementById('envelopeBox');
-  if (envelope) {
-    envelope.classList.toggle('open');
-  }
-}
+    // Close lightbox
+    function closeLightbox(event) {
+      const lightbox = document.getElementById('lightbox');
+      if (lightbox) {
+        lightbox.classList.remove('active');
+      }
+    }
 
-function sendKfcFries() {
-  friesCount += 1;
-  const counter = document.getElementById('friesCounter');
-  if (counter) {
-    counter.innerHTML = `KFC Fries Buckets Owed: <strong>${friesCount}</strong> 🍟`;
-  }
-}
+    // Toggle letter box
+    function toggleLetter() {
+      const box = document.getElementById('envelopeBox');
+      const icon = document.getElementById('envelopeIcon');
+      const prompt = document.getElementById('envelopePrompt');
+      const content = document.getElementById('letterContent');
+      if (!box || !content) return;
 
-function launchPartyShower() {
-  const icons = ['🎀', '💖', '🌸', '🐱', '🎂', '✨'];
-  for (let i = 0; i < 25; i++) {
-    const el = document.createElement('div');
-    el.className = 'float-item';
-    el.textContent = icons[i % icons.length];
-    el.style.left = `${Math.random() * 96}%`;
-    el.style.top = `${Math.random() * 94}%`;
-    el.style.fontSize = '1.8rem';
-    el.style.opacity = '0.9';
-    document.body.appendChild(el);
+      const isOpen = content.classList.toggle('open');
+      box.classList.toggle('open', isOpen);
+      if (icon) icon.textContent = isOpen ? '💖' : '💌';
+      if (prompt) {
+        prompt.textContent = isOpen
+          ? 'Tap to close your bday letter, Goon²'
+          : 'Tap to open your bday letter, Goon²';
+      }
+    }
 
-    setTimeout(() => {
-      el.remove();
-    }, 2500);
-  }
-}
+    // KFC fries button & falling treats
+    function sendKfcFries() {
+      friesCount += 1;
+      const counter = document.getElementById('friesCounter');
+      if (counter) {
+        counter.innerHTML = `KFC Fries Buckets Owed: <strong>${friesCount}</strong> 🍟`;
+      }
 
-window.addEventListener('DOMContentLoaded', () => {
-  initFloatingBg();
-  renderPolaroids();
-});
-    
-      
+      for (let i = 0; i < 14; i++) {
+        setTimeout(() => {
+          const treat = document.createElement('div');
+          treat.className = 'falling-treat';
+          treat.textContent = i % 2 === 0 ? '🍟' : '🍗';
+          treat.style.left = `${Math.random() * 94}%`;
+          treat.style.animationDuration = `${2 + Math.random() * 1.2}s`;
+          document.body.appendChild(treat);
+          setTimeout(() => treat.remove(), 3200);
+        }, i * 80);
+      }
+    }
+
+    // Hello Kitty party shower
+    function launchPartyShower() {
+      const icons = ['🎀', '🐱', '🩷', '✨', '🌸', '🍓'];
+      for (let i = 0; i < 24; i++) {
+        setTimeout(() => {
+          const item = document.createElement('div');
+          item.className = 'falling-treat';
+          item.textContent = icons[i % icons.length];
+          item.style.left = `${Math.random() * 94}%`;
+          item.style.animationDuration = `${2.1 + Math.random() * 1.3}s`;
+          document.body.appendChild(item);
+          setTimeout(() => item.remove(), 3400);
+        }, i * 65);
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      initFloatingBg();
+      renderPolaroids();
+    });
+  </script>
+</body>
+</html>
