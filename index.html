@@ -697,4 +697,76 @@
 
     // Render all 10 frames (5 left, 5 right)
     function renderPolaroids() {
-      const leftCol = document.getElementById('leftPh
+  const leftCol = document.getElementById('leftPhotos');
+  const rightCol = document.getElementById('rightPhotos');
+  if (!leftCol || !rightCol) return;
+
+  leftCol.innerHTML = '';
+  rightCol.innerHTML = '';
+
+  PHOTOS.forEach((src, index) => {
+    const card = createPolaroidCard(index);
+    if (index % 2 === 0) {
+      leftCol.appendChild(card);
+    } else {
+      rightCol.appendChild(card);
+    }
+  });
+}
+
+function handleSlotClick(index) {
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImg = document.getElementById('lightboxImg');
+  if (!lightbox || !lightboxImg) return;
+
+  lightboxImg.src = PHOTOS[index] || '';
+  lightboxImg.alt = `Gungun memory ${index + 1}`;
+  lightbox.classList.add('active');
+}
+
+function closeLightbox() {
+  const lightbox = document.getElementById('lightbox');
+  if (lightbox) {
+    lightbox.classList.remove('active');
+  }
+}
+
+function toggleLetter() {
+  const envelope = document.getElementById('envelopeBox');
+  if (envelope) {
+    envelope.classList.toggle('open');
+  }
+}
+
+function sendKfcFries() {
+  friesCount += 1;
+  const counter = document.getElementById('friesCounter');
+  if (counter) {
+    counter.innerHTML = `KFC Fries Buckets Owed: <strong>${friesCount}</strong> 🍟`;
+  }
+}
+
+function launchPartyShower() {
+  const icons = ['🎀', '💖', '🌸', '🐱', '🎂', '✨'];
+  for (let i = 0; i < 25; i++) {
+    const el = document.createElement('div');
+    el.className = 'float-item';
+    el.textContent = icons[i % icons.length];
+    el.style.left = `${Math.random() * 96}%`;
+    el.style.top = `${Math.random() * 94}%`;
+    el.style.fontSize = '1.8rem';
+    el.style.opacity = '0.9';
+    document.body.appendChild(el);
+
+    setTimeout(() => {
+      el.remove();
+    }, 2500);
+  }
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+  initFloatingBg();
+  renderPolaroids();
+});
+    
+      
