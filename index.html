@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Happy Birthday Gungun (Goon!) 😈✌🏻</title>
+  <title>Happy Birthday Gungun (Goon!) 🎀</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -46,7 +46,7 @@
       z-index: 1;
       pointer-events: none;
       overflow: hidden;
-      opacity: 0.75;
+      opacity: 0.78;
     }
 
     .bg-pic-card {
@@ -117,7 +117,7 @@
       padding: 24px 16px 48px;
     }
 
-    /* Pink Square Hello Kitty Lock Box */
+    /* 1. Initial Surprise Box */
     .lock-square-box {
       width: 100%;
       max-width: 360px;
@@ -134,13 +134,12 @@
       display: none;
     }
 
-    /* Two-way blast split animation on unlock */
     .lock-square-box.blast-split {
       pointer-events: none;
-      animation: lockerBlastSplit 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation: boxBlastOut 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
-    @keyframes lockerBlastSplit {
+    @keyframes boxBlastOut {
       0% {
         opacity: 1;
         transform: scale(1);
@@ -148,13 +147,13 @@
       }
       35% {
         opacity: 1;
-        transform: scale(1.06);
+        transform: scale(1.07);
         clip-path: inset(0 0 0 0);
       }
       100% {
         opacity: 0;
-        transform: scale(1.18) translateY(-12px);
-        clip-path: inset(0 50% 0 50%);
+        transform: scale(1.2);
+        clip-path: inset(50% 0 50% 0);
       }
     }
 
@@ -201,11 +200,198 @@
       background: #fff8fc;
     }
 
-    .unlock-btn:active {
-      transform: scale(0.96);
+    /* 2. Mail / Envelope Stage (Splits top-to-bottom into 2 parts) */
+    .mail-stage {
+      display: none;
+      width: 100%;
+      max-width: 390px;
+      flex-direction: column;
+      align-items: center;
     }
 
-    /* Letter Stage */
+    .mail-stage.active {
+      display: flex;
+      animation: gentleAppear 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes gentleAppear {
+      from {
+        opacity: 0;
+        transform: translateY(18px) scale(0.95);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .mail-envelope-card {
+      position: relative;
+      width: 100%;
+      background: #fff9fc;
+      border: 2.5px solid var(--border-pink);
+      border-radius: 26px;
+      padding: 28px 22px;
+      text-align: center;
+      box-shadow: 0 16px 36px var(--shadow-pink);
+      cursor: pointer;
+      overflow: hidden;
+      transition: transform 0.25s ease;
+    }
+
+    .mail-envelope-card:hover {
+      transform: translateY(-4px);
+    }
+
+    /* Two halves that split vertically (top & bottom) when clicked */
+    .mail-half-top,
+    .mail-half-bottom {
+      position: absolute;
+      left: 0;
+      width: 100%;
+      height: 50%;
+      background: linear-gradient(180deg, #ffe3f1 0%, #ffd1e8 100%);
+      z-index: 4;
+      pointer-events: none;
+      transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .mail-half-top {
+      top: 0;
+      border-bottom: 2px dashed var(--hk-pink);
+    }
+
+    .mail-half-bottom {
+      bottom: 0;
+      border-top: 2px dashed var(--hk-pink);
+    }
+
+    .mail-envelope-card.opening .mail-half-top {
+      transform: translateY(-105%) rotate(-2deg);
+      opacity: 0;
+    }
+
+    .mail-envelope-card.opening .mail-half-bottom {
+      transform: translateY(105%) rotate(2deg);
+      opacity: 0;
+    }
+
+    .mail-seal-badge {
+      display: inline-block;
+      background: #ffe5f2;
+      color: var(--hk-red);
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .mail-heading {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--hk-red);
+      margin-bottom: 6px;
+    }
+
+    .mail-sub {
+      font-size: 0.92rem;
+      color: var(--text-soft);
+      font-weight: 600;
+    }
+
+    /* 3. First Meetup Card (After mail opens top-to-bottom) */
+    .meetup-stage {
+      display: none;
+      width: 100%;
+      max-width: 410px;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .meetup-stage.active {
+      display: flex;
+      animation: letterUnfold 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes letterUnfold {
+      0% {
+        opacity: 0;
+        transform: scaleY(0.15) translateY(24px);
+        transform-origin: center;
+      }
+      65% {
+        opacity: 1;
+        transform: scaleY(1.03) translateY(-2px);
+      }
+      100% {
+        opacity: 1;
+        transform: scaleY(1) translateY(0);
+      }
+    }
+
+    .meetup-letter-card {
+      width: 100%;
+      background: linear-gradient(180deg, #ffffff 0%, #fff6fb 100%);
+      border: 2.5px solid var(--border-pink);
+      border-radius: 26px;
+      padding: 22px 20px;
+      text-align: center;
+      box-shadow: 0 16px 38px var(--shadow-pink);
+      cursor: pointer;
+      transition: transform 0.25s ease;
+    }
+
+    .meetup-letter-card:hover {
+      transform: translateY(-3px);
+    }
+
+    .meetup-photo-frame {
+      width: 210px;
+      height: 210px;
+      margin: 0 auto 14px;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 3px solid var(--border-pink);
+      box-shadow: 0 10px 22px rgba(255, 105, 180, 0.25);
+      background: #fff0f7;
+    }
+
+    .meetup-photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .meetup-date {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--hk-pink);
+      margin-bottom: 4px;
+    }
+
+    .meetup-title {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--hk-red);
+      margin-bottom: 8px;
+    }
+
+    .meetup-tap-note {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-soft);
+    }
+
+    /* 4. Main Birthday Stage (Happy Birthday Gungun + Her Picture + Letter + KFC & Kitty) */
     .letter-stage {
       display: none;
       width: 100%;
@@ -217,28 +403,17 @@
 
     .letter-stage.active {
       display: flex;
-      animation: stageReveal 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
-
-    @keyframes stageReveal {
-      0% {
-        opacity: 0;
-        transform: scale(0.88) translateY(20px);
-      }
-      100% {
-        opacity: 1;
-        transform: scale(1) translateY(0);
-      }
+      animation: letterUnfold 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
     .floating-letter-card {
       width: 100%;
-      background: var(--card-white);
+      background: linear-gradient(180deg, #ffffff 0%, #fff8fc 100%);
       border: 2.5px solid var(--border-pink);
-      border-radius: 24px;
-      padding: 20px;
+      border-radius: 26px;
+      padding: 22px 20px;
       text-align: center;
-      box-shadow: 0 12px 30px var(--shadow-pink);
+      box-shadow: 0 14px 32px var(--shadow-pink);
       cursor: pointer;
       transition: transform 0.25s ease;
     }
@@ -246,7 +421,8 @@
     .floating-letter-card:hover {
       transform: translateY(-4px);
     }
-        .letter-tap-badge {
+
+    .letter-tap-badge {
       display: inline-block;
       background: #ffe5f2;
       color: var(--hk-red);
@@ -260,7 +436,7 @@
 
     .bday-title {
       font-family: 'Fredoka', sans-serif;
-      font-size: 1.55rem;
+      font-size: 1.6rem;
       font-weight: 700;
       color: var(--hk-red);
       margin-bottom: 4px;
@@ -270,13 +446,37 @@
       font-size: 0.92rem;
       font-weight: 600;
       color: var(--text-soft);
+      margin-bottom: 14px;
     }
 
-    /* Revealed when letter is clicked */
+    .gungun-main-pic {
+      width: 185px;
+      height: 185px;
+      margin: 0 auto 14px;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 3px solid var(--border-pink);
+      box-shadow: 0 10px 22px rgba(255, 105, 180, 0.24);
+      background: #fff5fa;
+      animation: softFloatPic 4.5s ease-in-out infinite;
+    }
+
+    .gungun-main-pic img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    @keyframes softFloatPic {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+
     .letter-reveal-area {
       display: none;
-      margin-top: 16px;
-      animation: fadeInSoft 0.4s ease forwards;
+      margin-top: 12px;
+      animation: fadeInSoft 0.45s ease forwards;
     }
 
     .letter-reveal-area.open {
@@ -293,29 +493,7 @@
         transform: translateY(0);
       }
     }
-
-    .featured-pic-box {
-      width: 175px;
-      height: 175px;
-      margin: 0 auto 14px;
-      border-radius: 22px;
-      overflow: hidden;
-      border: 3px solid var(--border-pink);
-      box-shadow: 0 8px 20px rgba(255, 105, 180, 0.22);
-      background: #fff5fa;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .featured-pic-box img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .btn-pink {
+        .btn-pink {
       background: var(--hk-pink);
       color: #ffffff;
       border: none;
@@ -338,25 +516,37 @@
       background: #ff52a8;
     }
 
-    /* Actual Letter Body */
+    /* Animated Letter Body */
     .full-letter-paper {
       display: none;
       margin-top: 16px;
-      background: #fff9fc;
-      border: 2px dashed var(--border-pink);
-      border-radius: 18px;
-      padding: 16px;
+      background: linear-gradient(180deg, #fffafd 0%, #fff1f8 100%);
+      border: 2px dashed var(--hk-pink);
+      border-radius: 20px;
+      padding: 18px 16px;
       text-align: left;
+      box-shadow: inset 0 0 18px rgba(255, 182, 217, 0.28);
     }
 
     .full-letter-paper.open {
       display: block;
-      animation: fadeInSoft 0.4s ease forwards;
+      animation: letterPaperSlide 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes letterPaperSlide {
+      0% {
+        opacity: 0;
+        transform: translateY(14px) scale(0.96);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
     }
 
     .full-letter-text {
-      font-size: 0.95rem;
-      line-height: 1.65;
+      font-size: 0.96rem;
+      line-height: 1.7;
       color: var(--text-main);
       font-weight: 500;
       white-space: pre-line;
@@ -376,7 +566,7 @@
 
     .final-interactive-box.active {
       display: block;
-      animation: fadeInSoft 0.45s ease forwards;
+      animation: letterPaperSlide 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
     .kfc-row {
@@ -483,7 +673,7 @@
       .bg-pic-card {
         width: 74px;
         height: 74px;
-        opacity: 0.7;
+        opacity: 0.72;
       }
       .bg-pic-card:nth-child(7),
       .bg-pic-card:nth-child(8),
@@ -501,7 +691,7 @@
   <div class="floating-kitties" id="floatingKitties"></div>
 
   <main class="stage">
-    <!-- 1. Passwordless Hello Kitty Lock Box (Splits in two on click) -->
+    <!-- Step 1: Initial Box -> Blast on click -->
     <section class="lock-square-box" id="lock-square-box">
       <svg class="lock-hk-icon" viewBox="0 0 220 175" xmlns="http://www.w3.org/2000/svg">
         <path d="M45 65 L32 18 L78 38 Z" fill="#ffffff" stroke="#4a1e34" stroke-width="5" stroke-linejoin="round" />
@@ -522,30 +712,53 @@
           <circle cx="0" cy="0" r="10" fill="#ff2e55" stroke="#4a1e34" stroke-width="4" />
         </g>
       </svg>
-      <div class="lock-title">🎀 tr phebarit Hello Kitty Surprise Box😈 </div>
-      <div class="lock-hint">Tap the button below to blast open your birthday letter!(bhitore baaldao nai)</div>
-      <button type="button" class="unlock-btn" onclick="openSurpriseBox()">
-        this is gungun kpola box khol ahh nigger ✨
+      <div class="lock-title">🎀 Birthday Surprise Box</div>
+      <div class="lock-hint">Tap the button to blast open your mail!</div>
+      <button type="button" class="unlock-btn" onclick="blastBoxToMail()">
+        Blast Open ✨
       </button>
     </section>
-      <!-- 2. Floating Letter + Happy Birthday Gungun + See Letter + KFC & Interactive Hello Kitty -->
+
+    <!-- Step 2: Mail / Envelope (Splits top-to-bottom in two parts when clicked) -->
+    <section class="mail-stage" id="mailStage">
+      <div class="mail-envelope-card" id="mailEnvelopeCard" onclick="openMailTwoParts()">
+        <div class="mail-half-top"></div>
+        <div class="mail-half-bottom"></div>
+        <div class="mail-seal-badge">✉️ Special Mail for Gungun</div>
+        <div class="mail-heading">Tap to Open Mail</div>
+        <div class="mail-sub">Splits open from top to bottom ✨</div>
+      </div>
+    </section>
+
+    <!-- Step 3: First Meetup Card (10 December 2026 + IMG-20261210-WA0050.jpg) -->
+    <section class="meetup-stage" id="meetupStage">
+      <div class="meetup-letter-card" onclick="proceedToBirthdayStage()">
+        <div class="meetup-photo-frame" id="meetupPhotoFrame"></div>
+        <div class="meetup-date">10 December 2026</div>
+        <div class="meetup-title">Our First Meetup</div>
+        <div class="meetup-tap-note">Tap here to see Happy Birthday Gungun 🎀</div>
+      </div>
+    </section>
+
+    <!-- Step 4: Main Happy Birthday Gungun Section + Her Photo + Animated Letter + KFC & Hello Kitty -->
     <section class="letter-stage" id="letterStage">
       <div class="floating-letter-card" id="floatingLetterCard" onclick="handleLetterCardClick()">
-        <div class="letter-tap-badge" id="letterTapBadge"> onk koshto hoise baap,ehane dhn diya bari maar 💔🥀✨</div>
+        <div class="letter-tap-badge" id="letterTapBadge">Tap the animated letter ✨</div>
         <div class="bday-title">Happy Birthday Gungun!</div>
-        <div class="bday-sub">urofe Goon²! • tr bapere hundai 🥰</div>
+        <div class="bday-sub">aka Goon! • Bestie Forever 🎀</div>
+
+        <div class="gungun-main-pic" id="gungunMainPic"></div>
 
         <!-- Revealed when letter is clicked -->
         <div class="letter-reveal-area" id="letterRevealArea">
-          <div class="featured-pic-box" id="featuredPicBox"></div>
           <button type="button" class="btn-pink" onclick="showSeeLetter(event)">
-            ehane click korle bhoshkai lamu kpola
+            💌 Open Birthday Note
           </button>
         </div>
 
-        <!-- Actual Letter Body -->
+        <!-- Animated Letter Body -->
         <div class="full-letter-paper" id="fullLetterPaper" onclick="event.stopPropagation()">
-          <p class="full-letter-text" id="fullLetterText">Hi lol mammaaa happy birthday bhaiiiii!!! duwa kori always,tr future shundor hok tui amar lifer best part nigger love you my nigga always remember kfc fries on top😝🤤. amake vulis na nigger (tre cdi) i wish amra shobshomoy same thakte pari tui amr hg/best friend na, tui amar baap bhai shob!!😭 jokes apart ilysm bhaiiii <3</p>
+          <p class="full-letter-text" id="fullLetterText">Hi lol mammaaa happy birthday goon! Wishing you the happiest birthday ever, filled with fun, good food, and zero stress. Stay awesome always!</p>
         </div>
       </div>
 
@@ -553,7 +766,7 @@
       <div class="final-interactive-box" id="finalInteractiveBox">
         <div class="kfc-row">
           <button type="button" class="btn-pink" onclick="sendKfcTreat()">
-            eita te click korle mitush er kache kfc fries and chicken jaibo🤤
+            🍗 Send KFC Treat
           </button>
           <div class="kfc-counter-text" id="kfcCounterText">KFC Fries Buckets Owed: <strong>0</strong></div>
         </div>
@@ -598,18 +811,21 @@
               <circle cx="0" cy="0" r="10" fill="#ff2e55" stroke="#4a1e34" stroke-width="4" />
             </g>
           </svg>
-          <div class="kitty-status" id="kittyStatus">Hiiiii ami kitttuu </div>
-          <div class="kitty-tip"> Hello Kitty er mukhe thapor diya masuidda de </div>
+          <div class="kitty-status" id="kittyStatus">Hello Kitty is ready for taps!</div>
+          <div class="kitty-tip">Tap Hello Kitty for a surprise</div>
         </div>
       </div>
 
       <footer class="credit-footer">
-        onk koshto kore banaisi story dis baap🥹 <a class="credit-link" href="https://instagram.com/mitush_alive" target="_blank" rel="noopener noreferrer">@mitush_alive</a>
+        Made with 💖 by <a class="credit-link" href="https://instagram.com/mitush_alive" target="_blank" rel="noopener noreferrer">@mitush_alive</a>
       </footer>
     </section>
   </main>
 
   <script>
+    const FIRST_MEETUP_PHOTO = 'IMG-20261210-WA0050.jpg';
+    const GUNGUN_SOLO_PHOTO = 'IMG_20261208_124106_505.jpg';
+
     const PHOTOS = [
       'IMG_20261208_124039_181.jpg',
       'IMG_20261208_124106_505.jpg',
@@ -624,29 +840,58 @@
     ];
 
     const kittyLines = [
-      'nazmul bhaire thanks tre poida korar laiga, W nazmul bhai! 🥹',
-      'Mredul onek cool janos? 😛',
-      'KFC on top bradar🤤',
-      'baade bhaiya humko phiriphayar khelna hain 😈'
+      'Meow! Happy Birthday Gungun! 🎀',
+      'Bestie energy unlocked ✨',
+      'KFC fries coming right up 🍟',
+      'You deserve all the cake today 🎂'
     ];
 
     let friesCount = 0;
     let kittyClicks = 0;
     let letterCardStep = 0;
+    let mailOpened = false;
 
-    function openSurpriseBox() {
+    function blastBoxToMail() {
       const box = document.getElementById('lock-square-box');
-      const stage = document.getElementById('letterStage');
-
-      if (!box || !stage) return;
+      const mailStage = document.getElementById('mailStage');
+      if (!box || !mailStage) return;
 
       dropBurst(['🎀', '💖', '🌸', '✨', '🎉'], 20);
       box.classList.add('blast-split');
 
       setTimeout(() => {
         box.classList.add('hidden');
-        stage.classList.add('active');
+        mailStage.classList.add('active');
       }, 620);
+    }
+
+    function openMailTwoParts() {
+      if (mailOpened) return;
+      mailOpened = true;
+
+      const card = document.getElementById('mailEnvelopeCard');
+      const mailStage = document.getElementById('mailStage');
+      const meetupStage = document.getElementById('meetupStage');
+
+      if (!card || !mailStage || !meetupStage) return;
+
+      dropBurst(['✉️', '💖', '✨'], 12);
+      card.classList.add('opening');
+
+      setTimeout(() => {
+        mailStage.style.display = 'none';
+        meetupStage.classList.add('active');
+      }, 680);
+    }
+
+    function proceedToBirthdayStage() {
+      const meetupStage = document.getElementById('meetupStage');
+      const letterStage = document.getElementById('letterStage');
+      if (!meetupStage || !letterStage) return;
+
+      dropBurst(['🎀', '🌸', '💖'], 14);
+      meetupStage.style.display = 'none';
+      letterStage.classList.add('active');
     }
 
     function handleLetterCardClick() {
@@ -657,7 +902,7 @@
       if (letterCardStep === 0) {
         letterCardStep = 1;
         if (revealArea) revealArea.classList.add('open');
-        if (badge) badge.textContent = 'Letter unlocked! Tap "See Letter" below 💌';
+        if (badge) badge.textContent = 'Letter unlocked! Tap note below 💌';
         if (interactiveBox) interactiveBox.classList.add('active');
         dropBurst(['💌', '💖', '✨'], 10);
       }
@@ -736,23 +981,32 @@
       });
     }
 
-    function renderFeaturedLetterPhoto() {
-      const box = document.getElementById('featuredPicBox');
+    function renderMeetupPhoto() {
+      const frame = document.getElementById('meetupPhotoFrame');
+      if (!frame) return;
+      frame.innerHTML = '';
+
+      const img = document.createElement('img');
+      img.src = FIRST_MEETUP_PHOTO;
+      img.alt = 'Our First Meetup - 10 December 2026';
+      img.onerror = () => {
+        frame.innerHTML = `<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:2.4rem;">📸</div>`;
+      };
+      frame.appendChild(img);
+    }
+
+    function renderGungunMainPhoto() {
+      const box = document.getElementById('gungunMainPic');
       if (!box) return;
       box.innerHTML = '';
 
-      const picSrc = PHOTOS[0] || '';
-      if (picSrc) {
-        const img = document.createElement('img');
-        img.src = picSrc;
-        img.alt = 'Happy Birthday Gungun';
-        img.onerror = () => {
-          box.innerHTML = `<div style="font-size:2.4rem;">🎂</div>`;
-        };
-        box.appendChild(img);
-      } else {
-        box.innerHTML = `<div style="font-size:2.4rem;">🎂</div>`;
-      }
+      const img = document.createElement('img');
+      img.src = GUNGUN_SOLO_PHOTO;
+      img.alt = 'Happy Birthday Gungun';
+      img.onerror = () => {
+        box.innerHTML = `<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:2.4rem;">🎂</div>`;
+      };
+      box.appendChild(img);
     }
 
     function initFloatingKitties() {
@@ -775,10 +1029,11 @@
 
     window.addEventListener('DOMContentLoaded', () => {
       renderBackgroundPhotos();
-      renderFeaturedLetterPhoto();
+      renderMeetupPhoto();
+      renderGungunMainPhoto();
       initFloatingKitties();
     });
   </script>
 </body>
-  </html>
-              
+</html>
+  
